@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Storybench · Local fiction models</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Storybench home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Storybench</a>
+      <div class="local"><span></span> Local inference</div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">One prompt.<br>Two <em>continuations.</em></h1>
+        <p>Compare what the fiction model learned before and after instruction fine-tuning.</p>
+      </div>
+      <div class="intro-meta"><span>MODEL ARCHITECTURE</span><strong id="parameter-count">—</strong><span>TRAINABLE PARAMETERS</span></div>
+    </section>
+
+    <div class="workspace">
+      <section class="composer panel" aria-labelledby="compose-title">
+        <h2 id="compose-title">Write a prompt</h2>
+        <form id="generation-form">
+          <label class="prompt-label" for="prompt">Story excerpt</label>
+          <textarea id="prompt" name="prompt" required maxlength="2500" rows="5">The letter arrived three days after the lighthouse went dark.</textarea>
+          <div class="controls">
+            <div class="control">
+              <div class="control-label"><label for="temperature">Temperature</label><output for="temperature" id="temperature-value">0.85</output></div>
+              <input id="temperature" name="temperature" type="range" min="0" max="2" step="0.05" value="0.85">
+            </div>
+            <div class="control">
+              <div class="control-label"><label for="top_p">Top-p</label><output for="top_p" id="top_p-value">0.90</output></div>
+              <input id="top_p" name="top_p" type="range" min="0.05" max="1" step="0.05" value="0.9">
+            </div>
+            <div class="numbers">
+              <div><label for="top_k">Top-k</label><input id="top_k" name="top_k" type="number" min="0" max="4096" step="1" value="40"><small>0 disables the filter</small></div>
+              <div><label for="max_new_tokens">Max new tokens</label><input id="max_new_tokens" name="max_new_tokens" type="number" min="1" max="256" step="1" value="64"><small>Up to 256 per model</small></div>
+            </div>
+          </div>
+          <button id="submit" class="generate" type="submit"><span>Generate both</span><span aria-hidden="true">↗</span></button>
+          <p id="request-error" class="error" role="alert" hidden></p>
+        </form>
+      </section>
+      <section class="comparison" aria-labelledby="comparison-title">
+        <div class="compare-header">
+          <div><h2 id="comparison-title">Compare outputs</h2><p>Same prompt format and sampling settings for both models.</p></div>
+          <span id="status" class="status" role="status" aria-live="polite">Ready</span>
+        </div>
+        <div class="outputs" id="outputs" aria-busy="false">
+          <article class="result panel" id="pretrained">
+            <header><span class="model-dot" aria-hidden="true"></span><div><h3>Pretrained</h3><p>Fiction base model</p></div></header>
+            <div class="result-body"><p class="continuation empty">Your first continuation will appear here.</p></div>
+            <dl class="telemetry"><div><dt>Latency</dt><dd data-metric="latency">—</dd></div><div><dt>Tokens</dt><dd data-metric="tokens">—</dd></div><div><dt>Tokens/s</dt><dd data-metric="rate">—</dd></div></dl>
+          </article>
+          <article class="result fine-tuned panel" id="fine_tuned">
+            <header><span class="model-dot" aria-hidden="true"></span><div><h3>Fine-tuned</h3><p>Story continuation model</p></div></header>
+            <div class="result-body"><p class="continuation empty">Your second continuation will appear here.</p></div>
+            <dl class="telemetry"><div><dt>Latency</dt><dd data-metric="latency">—</dd></div><div><dt>Tokens</dt><dd data-metric="tokens">—</dd></div><div><dt>Tokens/s</dt><dd data-metric="rate">—</dd></div></dl>
+          </article>
+        </div>
+        <p id="context-note" class="context-note" hidden>The prompt exceeded the context window. Generation used the most recent tokens.</p>
+      </section>
+    </div>
+
+    <section class="model-info" aria-labelledby="info-title">
+      <div class="info-heading"><h2 id="info-title">Model information</h2><p id="architecture"></p></div>
+      <div class="info-grid">
+        <article><h3>Pretraining</h3><dl id="pretraining"></dl></article>
+        <article><h3>Held-out fiction test</h3><p>Pretrained checkpoint</p><dl id="test-evaluation"></dl></article>
+        <article><h3>Instruction validation</h3><p>Assistant completion tokens only</p><dl id="instruction-validation"></dl></article>
+      </div>
+      <p id="info-error" class="error" role="alert" hidden></p>
+    </section>
+  </main>
+  <footer class="wrap footer">Storybench <span>Runs on your machine</span></footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "protocol": "Frozen CPU inference on identical held-out story continuations. Mean next-token cross-entropy is weighted by assistant targets only. Prompt and padding are masked. Perplexity is the exponential of that loss.",
+  "test_sha256": "d48d10affea7196f2d6d6ef0de0b269ef271e3d4a5969054663f70efd6812aec",
+  "checkpoint_sha256": {
+    "pretrained": "27f3e1449874d4e708ada94f03c6d795b26aa371dc963d66ffea4dbe33264fb4",
+    "fine_tuned": "8a349e4f20355d2a3cec7e5c00e080e31838e509fcfd0471f57c228f4d59b27c"
+  },
+  "tokenizer_sha256": "6a38e98e6846eb66fbf2ddd7682d68a2d22e4b264743f115cc3b564be402730b",
+  "test_stories": 47,
+  "examples": 564,
+  "discarded_long_prompts": 0,
+  "models": {
+    "pretrained": {
+      "loss": 4.513581548669219,
+      "perplexity": 91.24804327483376,
+      "completion_targets": 30408
+    },
+    "fine_tuned": {
+      "loss": 4.294208491485202,
+      "perplexity": 73.27419433761541,
+      "completion_targets": 30408
+    }
+  }
+}
